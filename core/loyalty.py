@@ -19,7 +19,7 @@ class LoyaltyAccount:
     def earn(self, booking_amount, booking_id):
         amount=Decimal(str(booking_amount))
         if amount <= 0: raise ValueError("Booking amount must be positive")
-        multiplier={Tier.BRONZE:1,Tier.SILVER:1.25,Tier.GOLD:1.5,Tier.PLATINUM:2}[self.tier()]
+        multiplier={Tier.BRONZE:Decimal("1"),Tier.SILVER:Decimal("1.25"),Tier.GOLD:Decimal("1.5"),Tier.PLATINUM:Decimal("2")}[self.tier()]
         earned=int(amount*multiplier/Decimal("100"))
         if earned: self.points+=earned; self.lifetime_points+=earned
         self.ledger.append({"kind":"earn","points":earned,"booking_id":booking_id})

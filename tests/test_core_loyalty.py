@@ -19,8 +19,7 @@ class CoreLoyaltyTests(unittest.TestCase):
         self.assertEqual(acct.points, 900)
         self.assertEqual(len(acct.statement()), 3)
 
-    @unittest.expectedFailure
-    def test_earn_silver_tier_multiplier_decimal_bug(self):
+    def test_earn_silver_tier_multiplier(self):
         # core/loyalty.py multiplies Decimal by float (1.25) for SILVER/GOLD tiers
         acct = LoyaltyAccount(customer_id=3, points=1500, lifetime_points=1500)
         self.assertEqual(acct.tier(), Tier.SILVER)
